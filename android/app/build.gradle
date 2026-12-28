@@ -1,0 +1,36 @@
+plugins { id 'com.android.application' version '8.5.2' }
+
+android {
+    namespace 'io.spiderfa.demo'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'io.spiderfa.demo'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '0.1.0'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    sourceSets.main.assets.srcDir layout.buildDirectory.dir('demoAssets')
+}
+
+def modelName = 'vosk-model-small-fa-0.42'
+def modelDir = rootProject.file("../models/$modelName")
+tasks.register('prepareModel', Sync) {
+    from(modelDir) {
+        include 'uuid', 'am/**', 'graph/**', 'conf/**', 'ivector/**'
+        into modelName
+    }
+    into layout.buildDirectory.dir('demoAssets')
+}
+tasks.named('preBuild') {
+    dependsOn 'prepareModel'
+    doFirst {
+        if (!new File(modelDir, 'am/final.mdl').isFile())
+            throw new GradleException('Run python tools/download_model.py from the repository root')
+    }
+}
+dependencies { implementation 'com.alphacephei:vosk-android:0.3.47' }

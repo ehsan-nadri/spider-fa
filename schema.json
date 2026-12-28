@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Spider FA • net/1 WAV transcript",
+  "type": "object",
+  "required": ["schema", "language", "source", "engine", "model", "duration_ms", "raw_transcript", "normalized_text", "segments"],
+  "properties": {
+    "schema": {"const": "net/1"},
+    "language": {"const": "fa"},
+    "source": {"const": "wav"},
+    "engine": {"const": "vosk"},
+    "model": {"const": "vosk-model-small-fa-0.42"},
+    "duration_ms": {"type": "integer", "minimum": 0},
+    "raw_transcript": {"type": "string"},
+    "normalized_text": {"type": "string"},
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from_ms", "to_ms", "speaker", "text"],
+        "properties": {
+          "from_ms": {"type": "integer", "minimum": 0},
+          "to_ms": {"type": "integer", "minimum": 0},
+          "speaker": {"type": "null"},
+          "text": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "evaluation": {
+      "type": "object",
+      "required": ["word_edits", "reference_words", "wer"],
+      "properties": {
+        "word_edits": {"type": "integer", "minimum": 0},
+        "reference_words": {"type": "integer", "minimum": 1},
+        "wer": {"type": "number", "minimum": 0}
+      }
+    }
+  }
+}

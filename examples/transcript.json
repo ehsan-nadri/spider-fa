@@ -1,0 +1,14 @@
+{
+  "schema": "net/1",
+  "language": "fa",
+  "source": "wav",
+  "engine": "vosk",
+  "model": "vosk-model-small-fa-0.42",
+  "duration_ms": 2400,
+  "raw_transcript": "سلام\nامروز هوا خوب است",
+  "normalized_text": "سلام امروز هوا خوب است",
+  "segments": [
+    {"from_ms": 0, "to_ms": 800, "speaker": null, "text": "سلام"},
+    {"from_ms": 800, "to_ms": 2400, "speaker": null, "text": "امروز هوا خوب است"}
+  ]
+}
